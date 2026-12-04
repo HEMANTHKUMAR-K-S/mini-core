@@ -16,6 +16,7 @@ import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.step.builder.StepBuilder;
 import org.springframework.batch.infrastructure.item.file.FlatFileItemReader;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,7 +29,7 @@ public class BatchConfig {
     @Bean
     public Step userStep(
             JobRepository jobRepository,
-            PlatformTransactionManager transactionManager,
+            @Qualifier("transactionManager")  PlatformTransactionManager transactionManager,
             FlatFileItemReader<CsvRecords> userReader,
             UserProcessor userProcessor,
             UserWriter userWriter) {
@@ -59,7 +60,7 @@ public class BatchConfig {
     @Bean
     public Step backupStep(
             JobRepository jobRepository,
-            PlatformTransactionManager transactionManager,
+            @Qualifier("transactionManager") PlatformTransactionManager transactionManager,
             FileBackUpTasklet fileBackUpTasklet) {
 
         return new StepBuilder("backupStep", jobRepository)

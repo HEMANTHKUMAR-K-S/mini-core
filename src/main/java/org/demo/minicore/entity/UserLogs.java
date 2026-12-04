@@ -16,7 +16,7 @@ public class UserLogs {
 
     private String username;
 
-    private String Status;
+    private String status;
 
     private String txId;
 
@@ -45,11 +45,11 @@ public class UserLogs {
     }
 
     public String getStatus() {
-        return Status;
+        return status;
     }
 
     public void setStatus(String status) {
-        Status = status;
+        this.status = status;
     }
 
 

@@ -1,11 +1,9 @@
 package org.demo.minicore.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
-@Entity(name = "analytics")
+@Entity
+@Table(name = "analytics")
 public class Analytics {
 
     @Id

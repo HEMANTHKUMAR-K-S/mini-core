@@ -1,0 +1,167 @@
+
+databaseChangeLog:
+
+  - changeSet:
+      id: 001
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: users
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: users_pkey
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: varchar(255)
+
+              - column:
+                  name: age
+                  type: integer
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: location
+                  type: varchar(255)
+
+              - column:
+                  name: salary
+                  type: double precision
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 002
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: attendance
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: attendance
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: attendance_pkey
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: integer
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: check_in_time
+                  type: timestamp
+
+              - column:
+                  name: check_out_time
+                  type: timestamp
+
+  - changeSet:
+      id: 003
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: user_logs
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: user_logs
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: user_logs_pkey
+                    nullable: false
+
+              - column:
+                  name: username
+                  type: varchar(255)
+
+              - column:
+                  name: status
+                  type: varchar(255)
+
+              - column:
+                  name: tx_id
+                  type: varchar(255)
+
+  - changeSet:
+      id: 004
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: analytics
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: analytics
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: analytics_pkey
+                    nullable: false
+
+              - column:
+                  name: count
+                  type: integer
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: avg_sal
+                  type: double precision
+
+              - column:
+                  name: avg_age
+                  type: double precision
+
+  - changeSet:
+      id: 005
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: fkjcaqd29v2qy723owsdah2t8vx
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: fkjcaqd29v2qy723owsdah2t8vx
+            baseTableName: attendance
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id

@@ -13,7 +13,7 @@ import java.util.List;
 @Service
 public class CheckInPollerServiceActivator {
 
-    private final Logger log= LoggerFactory.getLogger(CheckInPollerServiceActivator.class);
+    private final Logger log = LoggerFactory.getLogger(CheckInPollerServiceActivator.class);
 
     private final CheckInWorkerExecutor checkInWorkerExecutor;
     private final DatabaseThresholdMonitor databaseThresholdMonitor;
@@ -24,16 +24,15 @@ public class CheckInPollerServiceActivator {
     }
 
     @ServiceActivator(inputChannel = "checkInCountChannel")
-    public void checkInCount(List<Long> results){
-        long count =results.isEmpty()? 0:results.get(0);
+    public void checkInCount(List<Long> results) {
+        long count = results.isEmpty() ? 0 : results.get(0);
 
 
-        log.info("Total check-ins : "+count);
+        log.info("Total check-ins : " + count);
 
         databaseThresholdMonitor.updateCheckInCount(count);
 
-
-        if (count>0){
+        if (count > 0) {
             checkInWorkerExecutor.submit();
         }
     }

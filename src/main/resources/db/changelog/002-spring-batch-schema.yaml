@@ -1,0 +1,431 @@
+
+databaseChangeLog:
+
+  # 1. BATCH JOB INSTANCE
+  - changeSet:
+      id: 006-create-batch-job-instance
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_job_instance
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_job_instance
+            columns:
+              - column:
+                  name: job_instance_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: batch_job_instance_pkey
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+              - column:
+                  name: job_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: job_key
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+
+  # 2. BATCH JOB EXECUTION
+  - changeSet:
+      id: 007-create-batch-job-execution
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_job_execution
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_job_execution
+            columns:
+              - column:
+                  name: job_execution_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: batch_job_execution_pkey
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+              - column:
+                  name: job_instance_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: create_time
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_time
+                  type: timestamp
+              - column:
+                  name: end_time
+                  type: timestamp
+              - column:
+                  name: status
+                  type: varchar(10)
+              - column:
+                  name: exit_code
+                  type: varchar(2500)
+              - column:
+                  name: exit_message
+                  type: varchar(2500)
+              - column:
+                  name: last_updated
+                  type: timestamp
+
+  # 3. BATCH JOB EXECUTION PARAMS
+  - changeSet:
+      id: 008-create-batch-job-execution-params
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_job_execution_params
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_job_execution_params
+            columns:
+              - column:
+                  name: job_execution_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parameter_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parameter_type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parameter_value
+                  type: varchar(2500)
+              - column:
+                  name: identifying
+                  type: char(1)
+                  constraints:
+                    nullable: false
+
+
+  - changeSet:
+      id: 009-create-batch-step-execution
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_step_execution
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_step_execution
+            columns:
+              - column:
+                  name: step_execution_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: batch_step_execution_pkey
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: step_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: job_execution_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: create_time
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_time
+                  type: timestamp
+              - column:
+                  name: end_time
+                  type: timestamp
+              - column:
+                  name: status
+                  type: varchar(10)
+              - column:
+                  name: commit_count
+                  type: bigint
+              - column:
+                  name: read_count
+                  type: bigint
+              - column:
+                  name: filter_count
+                  type: bigint
+              - column:
+                  name: write_count
+                  type: bigint
+              - column:
+                  name: read_skip_count
+                  type: bigint
+              - column:
+                  name: write_skip_count
+                  type: bigint
+              - column:
+                  name: process_skip_count
+                  type: bigint
+              - column:
+                  name: rollback_count
+                  type: bigint
+              - column:
+                  name: exit_code
+                  type: varchar(2500)
+              - column:
+                  name: exit_message
+                  type: varchar(2500)
+              - column:
+                  name: last_updated
+                  type: timestamp
+
+  # 5. BATCH STEP EXECUTION CONTEXT
+  - changeSet:
+      id: 010-create-batch-step-execution-context
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_step_execution_context
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_step_execution_context
+            columns:
+              - column:
+                  name: step_execution_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: batch_step_execution_context_pkey
+                    nullable: false
+              - column:
+                  name: short_context
+                  type: varchar(2500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: serialized_context
+                  type: text
+
+  # 6. BATCH JOB EXECUTION CONTEXT
+  - changeSet:
+      id: 011-create-batch-job-execution-context
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: batch_job_execution_context
+            schemaName: public
+      changes:
+        - createTable:
+            tableName: batch_job_execution_context
+            columns:
+              - column:
+                  name: job_execution_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: batch_job_execution_context_pkey
+                    nullable: false
+              - column:
+                  name: short_context
+                  type: varchar(2500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: serialized_context
+                  type: text
+
+  # 7. JOB INSTANCE UNIQUE CONSTRAINT
+  - changeSet:
+      id: 012-job-instance-unique-constraint
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          uniqueConstraintExists:
+            tableName: batch_job_instance
+            constraintName: job_inst_un
+            schemaName: public
+      changes:
+        - addUniqueConstraint:
+            tableName: batch_job_instance
+            columnNames: job_name, job_key
+            constraintName: job_inst_un
+
+  # 8. JOB EXECUTION FOREIGN KEY
+  - changeSet:
+      id: 013-job-execution-foreign-key
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: job_inst_exec_fk
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: job_inst_exec_fk
+            baseTableName: batch_job_execution
+            baseColumnNames: job_instance_id
+            referencedTableName: batch_job_instance
+            referencedColumnNames: job_instance_id
+
+  # 9. JOB EXECUTION PARAMS FOREIGN KEY
+  - changeSet:
+      id: 014-job-execution-params-foreign-key
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: job_exec_params_fk
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: job_exec_params_fk
+            baseTableName: batch_job_execution_params
+            baseColumnNames: job_execution_id
+            referencedTableName: batch_job_execution
+            referencedColumnNames: job_execution_id
+
+  # 10. STEP EXECUTION FOREIGN KEY
+  - changeSet:
+      id: 015-step-execution-foreign-key
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: job_exec_step_fk
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: job_exec_step_fk
+            baseTableName: batch_step_execution
+            baseColumnNames: job_execution_id
+            referencedTableName: batch_job_execution
+            referencedColumnNames: job_execution_id
+
+  # 11. STEP EXECUTION CONTEXT FOREIGN KEY
+  - changeSet:
+      id: 016-step-execution-context-foreign-key
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: step_exec_ctx_fk
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: step_exec_ctx_fk
+            baseTableName: batch_step_execution_context
+            baseColumnNames: step_execution_id
+            referencedTableName: batch_step_execution
+            referencedColumnNames: step_execution_id
+
+  # 12. JOB EXECUTION CONTEXT FOREIGN KEY
+  - changeSet:
+      id: 017-job-execution-context-foreign-key
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: job_exec_ctx_fk
+            schemaName: public
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: job_exec_ctx_fk
+            baseTableName: batch_job_execution_context
+            baseColumnNames: job_execution_id
+            referencedTableName: batch_job_execution
+            referencedColumnNames: job_execution_id
+
+  # 13. BATCH SEQUENCES
+  - changeSet:
+      id: 018-create-batch-step-execution-sequence
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          sequenceExists:
+            sequenceName: batch_step_execution_seq
+            schemaName: public
+      changes:
+        - createSequence:
+            sequenceName: batch_step_execution_seq
+            startValue: 1
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            cycle: false
+
+  - changeSet:
+      id: 019-create-batch-job-execution-sequence
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          sequenceExists:
+            sequenceName: batch_job_execution_seq
+            schemaName: public
+      changes:
+        - createSequence:
+            sequenceName: batch_job_execution_seq
+            startValue: 1
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            cycle: false
+
+  - changeSet:
+      id: 020-create-batch-job-instance-sequence
+      author: minicore
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          sequenceExists:
+            sequenceName: batch_job_instance_seq
+            schemaName: public
+      changes:
+        - createSequence:
+            sequenceName: batch_job_instance_seq
+            startValue: 1
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            cycle: false

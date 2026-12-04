@@ -21,7 +21,7 @@ public interface UserLogRepo extends JpaRepository<UserLogs, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
          SELECT u FROM UserLogs u
-         WHERE u.Status = :status
+         WHERE u.status = :status
          AND u.txId IS NULL
          ORDER BY u.id
     """)

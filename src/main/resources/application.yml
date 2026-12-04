@@ -5,9 +5,13 @@ spring:
   application:
     name: minicore
 
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: false
 
   batch:
@@ -16,11 +20,17 @@ spring:
     jdbc:
       initialize-schema: always
 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
   rabbitmq:
     host: ${rabbitmq.host}
     port: ${rabbitmq.port}
     username: ${rabbitmq.username}
     password: ${rabbitmq.password}
+    threshold-value: 200
     listener:
       simple:
         acknowledge-mode: auto
@@ -32,8 +42,8 @@ server:
   port: 8080
 
 rabbitmq:
-  queue :
-   name : miniCore.queue
+  queue:
+    name: miniCore.queue
   exchange:
     name: ${rabbitmq.exchange.name}
     type: ${rabbitmq.exchange.type}
@@ -42,29 +52,23 @@ batch:
   processing:
     fetch:
       job-size: 50
-
     retry:
       exceptions:
         - name: org.springframework.dao.TransientDataAccessException
           max-attempts: 3
           delay: 3000
-
         - name: org.springframework.dao.OptimisticLockingFailureException
           max-attempts: 3
           delay: 2000
-
         - name: java.net.SocketTimeoutException
           max-attempts: 2
           delay: 1000
-
         - name: java.net.ConnectException
           max-attempts: 3
           delay: 3000
-
         - name: java.util.concurrent.TimeoutException
           max-attempts: 3
           delay: 2000
-
         - name: org.springframework.amqp.AmqpException
           max-attempts: 3
           delay: 5000

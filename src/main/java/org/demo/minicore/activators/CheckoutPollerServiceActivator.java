@@ -34,11 +34,10 @@ public class CheckoutPollerServiceActivator {
 
         log.info("Total check-outs : " + count);
 
-
         databaseThresholdMonitor.updateCheckOutCount(count);
 
         if (count > 0) {
-                        workerExecutor.submitWorker();
+            workerExecutor.submitWorker();
         }
     }
 
